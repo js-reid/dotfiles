@@ -1,0 +1,11 @@
+# Seed only: chezmoi writes this on a fresh machine and never touches it again.
+# Codex rewrites the file itself (trusted projects, plugins, UI state).
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+service_tier = "fast"
+
+[mcp_servers.homeassistant]
+url = "https://homeassistant.ojos-bitterling.ts.net/api/mcp"
+
+[mcp_servers.homeassistant.oauth]
+client_id = "http://127.0.0.1:12345"
