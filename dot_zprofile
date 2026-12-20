@@ -1,0 +1,12 @@
+# Login shell: environment only. Interactive settings live in .zshrc.
+
+# Homebrew (also adds its zsh completions to fpath)
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# PATH: no duplicates; user-installed tools (uv tool, etc.) first
+typeset -U path
+path=("$HOME/.local/bin" $path)
+
+# Editor: CotEditor; -w waits for the window to close (needed by git commit)
+export EDITOR="cot -w"
+export VISUAL="$EDITOR"

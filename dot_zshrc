@@ -1,0 +1,13 @@
+# Interactive shell settings. Environment/PATH live in .zprofile.
+
+# History
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY        # share across open terminals
+setopt HIST_IGNORE_ALL_DUPS # keep only the latest copy of a command
+setopt HIST_IGNORE_SPACE    # don't save commands that start with a space
+setopt HIST_REDUCE_BLANKS
+
+# Completion
+autoload -Uz compinit && compinit
