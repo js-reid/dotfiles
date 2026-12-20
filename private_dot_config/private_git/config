@@ -1,0 +1,23 @@
+[user]
+	name = john reid
+	email = 9602624+js-reid@users.noreply.github.com
+	# id_ed25519_github (public half; the private key lives in 1Password)
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPM41zc7R4CxvIlCy3dCaOyi6JQTLN3XleYt3lr/NMvf
+
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+[commit]
+	gpgsign = true
+[tag]
+	gpgsign = true
+
+[init]
+	defaultBranch = main
+[pull]
+	ff = only
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
