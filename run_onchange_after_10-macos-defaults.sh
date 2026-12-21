@@ -44,4 +44,21 @@ defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
 defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
 
+# Built-in display: "More Space" (the largest Retina mode). Display scaling isn't a
+# defaults key, so set it through CoreGraphics; swift ships with the Command Line Tools.
+swift - <<'EOF' || echo "Couldn't set display scaling; use System Settings > Displays."
+import CoreGraphics
+var ids = [CGDirectDisplayID](repeating: 0, count: 16); var n: UInt32 = 0
+CGGetOnlineDisplayList(16, &ids, &n)
+guard let d = ids.prefix(Int(n)).first(where: { CGDisplayIsBuiltin($0) != 0 }) else { exit(0) }
+let opts = [kCGDisplayShowDuplicateLowResolutionModes: true] as CFDictionary
+let modes = (CGDisplayCopyAllDisplayModes(d, opts) as? [CGDisplayMode] ?? [])
+  .filter { $0.isUsableForDesktopGUI() && $0.pixelWidth == 2 * $0.width }
+guard let best = modes.max(by: { ($0.width, $0.height, $0.refreshRate) < ($1.width, $1.height, $1.refreshRate) }) else { exit(1) }
+var config: CGDisplayConfigRef?
+CGBeginDisplayConfiguration(&config)
+CGConfigureDisplayWithDisplayMode(config, d, best, nil)
+exit(CGCompleteDisplayConfiguration(config, .permanently) == .success ? 0 : 1)
+EOF
+
 killall Dock Finder 2>/dev/null || true

@@ -11,7 +11,7 @@ Personal macOS setup, managed with [chezmoi](https://chezmoi.io). Source lives a
 | `private_dot_ssh/` | SSH config; keys live in 1Password, only `.pub` files here |
 | `dot_claude/`, `dot_codex/` | Claude Code and Codex settings (`create_` = seeded once, then the app owns it) |
 | `Brewfile` | every app and CLI tool; installed by `run_onchange_after_20-brew-bundle.sh.tmpl` |
-| `run_onchange_after_10-macos-defaults.sh` | Dock, trackpad, typing, Finder, save-dialog preferences |
+| `run_onchange_after_10-macos-defaults.sh` | Dock, trackpad, typing, Finder, save-dialog preferences, display scaling |
 
 ## Fresh Mac
 

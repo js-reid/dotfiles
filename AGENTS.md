@@ -62,7 +62,10 @@ theme; `gh` config; TigerVNC profile; everything else in `~/.config`.
 
 **macOS defaults.** Carries over the owner's existing customizations, plus smart
 quotes and dashes off, no `.DS_Store` on network or USB drives, no
-extension-change warning, and expanded save dialogs that save to disk. Declined:
+extension-change warning, and expanded save dialogs that save to disk. Built-in
+display set to "More Space" (largest Retina mode) via an inline Swift/CoreGraphics
+snippet, since scaling isn't a `defaults` key; chosen over adding displayplacer
+(2026-12-21). Declined:
 faster key repeat, double-space period change, Finder folders-first and current-folder search, Trash
 auto-empty, Spaces order. No Dock app pinning (no dockutil). Ghostty and Orca are
 intentionally not reinstalled.
